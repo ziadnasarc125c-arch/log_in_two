@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Core | Authentication</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Space / Portal Background -->
+    <div class="stars" id="stars"></div>
+    <div class="portal-ring"></div>
+    <div class="portal-ring-outer"></div>
+
+    <div class="ai-container" id="aiContainer">
+        
+        <div class="scanner-line"></div>
+
+        <div class="header-section">
+            <i class="ri-cpu-line ai-icon"></i>
+            <h1 class="glitch" data-text="NEURAL_AUTH_PROTOCOL">NEURAL_AUTH_PROTOCOL</h1>
+            <p id="typewriter">Awaiting neural link connection...</p>
+        </div>
+
+        <form autocomplete="off" onsubmit="event.preventDefault(); initiateSync();">
+            <div class="hologram-input">
+                <label>IDENTITY_KEY</label>
+                <div class="input-wrapper">
+                    <i class="ri-fingerprint-line"></i>
+                    <input type="text" id="aiUser" placeholder="[ ENTER ID OR SCAN BIOMETRICS ]" required>
+                </div>
+            </div>
+
+            <div class="hologram-input">
+                <label>DECRYPTION_PHRASE</label>
+                <div class="input-wrapper">
+                    <i class="ri-terminal-window-line"></i>
+                    <input type="password" id="aiPass" placeholder="[ ENTER PASSWORD ]" required>
+                </div>
+            </div>
+
+            <button type="submit" class="cyber-btn" id="syncBtn">
+                <span class="btn-text">INITIATE_SYNC //</span>
+                <span class="btn-glitch"></span>
+            </button>
+        </form>
+
+        <div class="status-overlay" id="statusOverlay">
+            <div class="loader"></div>
+            <p>ESTABLISHING CONNECTION TO AI CORE...</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

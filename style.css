@@ -1,0 +1,341 @@
+:root {
+    --core-cyan: #00f0ff;
+    --core-magenta: #ff003c;
+    --core-dark: #050b14;
+    --grid-color: rgba(0, 240, 255, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--core-dark);
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--core-cyan);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    
+    /* Cyber Grid */
+    background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 30px 30px;
+    perspective: 1000px;
+}
+
+/* Ambient Portal Background */
+.portal-ring {
+    position: absolute;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 240, 255, 0.2);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotateX(60deg);
+    box-shadow: 0 0 100px rgba(0, 240, 255, 0.1), inset 0 0 100px rgba(0, 240, 255, 0.1);
+    animation: spin 60s linear infinite;
+    z-index: -1;
+}
+
+.portal-ring-outer {
+    position: absolute;
+    width: 80vw;
+    height: 80vw;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 0, 60, 0.1);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotateX(60deg);
+    animation: spinReverse 90s linear infinite;
+    z-index: -1;
+}
+
+@keyframes spin {
+    to { transform: translate(-50%, -50%) rotateX(60deg) rotateZ(360deg); }
+}
+@keyframes spinReverse {
+    to { transform: translate(-50%, -50%) rotateX(60deg) rotateZ(-360deg); }
+}
+
+/* The Stars / Particles */
+.stars {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -2;
+}
+.star {
+    position: absolute;
+    background: var(--core-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--core-cyan);
+    animation: twinkling 3s infinite ease-in-out;
+}
+@keyframes twinkling {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* AI Authentication Container */
+.ai-container {
+    background: rgba(5, 11, 20, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    padding: 50px 40px;
+    width: 450px;
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.1), inset 0 0 20px rgba(0, 240, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+    transition: transform 0.1s;
+}
+
+/* Glitch Top Decor */
+.ai-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100px;
+    height: 3px;
+    background: var(--core-cyan);
+    box-shadow: 0 0 10px var(--core-cyan);
+}
+
+.scanner-line {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: var(--core-cyan);
+    box-shadow: 0 0 15px var(--core-cyan), 0 0 30px var(--core-cyan);
+    top: -10%;
+    left: 0;
+    z-index: 5;
+    opacity: 0.3;
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0% { top: -10%; opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.5; }
+    100% { top: 110%; opacity: 0; }
+}
+
+/* Header Section */
+.header-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.ai-icon {
+    font-size: 3.5rem;
+    color: var(--core-cyan);
+    text-shadow: 0 0 20px var(--core-cyan);
+    animation: pulseIcon 2s infinite alternate;
+}
+
+@keyframes pulseIcon {
+    from { text-shadow: 0 0 5px var(--core-cyan); transform: scale(1); }
+    to { text-shadow: 0 0 25px var(--core-cyan); transform: scale(1.1); }
+}
+
+h1.glitch {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin: 15px 0 10px;
+    position: relative;
+    color: #fff;
+    text-shadow: 0 0 10px var(--core-cyan);
+}
+
+h1.glitch::before, h1.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+h1.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--core-magenta);
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+h1.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--core-cyan);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 44px, 0); }
+    20% { clip: rect(66px, 9999px, 88px, 0); }
+    40% { clip: rect(33px, 9999px, 11px, 0); }
+    60% { clip: rect(77px, 9999px, 22px, 0); }
+    80% { clip: rect(22px, 9999px, 99px, 0); }
+    100% { clip: rect(55px, 9999px, 33px, 0); }
+}
+
+p#typewriter {
+    font-size: 0.85rem;
+    color: rgba(0, 240, 255, 0.7);
+    min-height: 1.2em;
+}
+
+/* Form Inputs */
+.hologram-input {
+    margin-bottom: 25px;
+}
+
+.hologram-input label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    color: rgba(0, 240, 255, 0.5);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(0, 240, 255, 0.03);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    border-left: 3px solid var(--core-cyan);
+    transition: all 0.3s;
+}
+
+.input-wrapper i {
+    padding: 0 15px;
+    color: var(--core-cyan);
+    font-size: 1.2rem;
+}
+
+.input-wrapper input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 15px 15px 15px 0;
+    color: #fff;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    outline: none;
+}
+
+.input-wrapper input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.85rem;
+}
+
+.input-wrapper:focus-within {
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.1);
+    border-color: var(--core-cyan);
+}
+.input-wrapper:focus-within i {
+    text-shadow: 0 0 10px var(--core-cyan);
+}
+
+/* Cyber Button */
+.cyber-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 16px;
+    background: transparent;
+    border: 1px solid var(--core-cyan);
+    color: var(--core-cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.cyber-btn:hover {
+    background: var(--core-cyan);
+    color: var(--core-dark);
+    box-shadow: 0 0 20px var(--core-cyan);
+}
+
+.btn-glitch {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 0, 60, 0.2);
+    transform: translateX(-100%);
+    transition: transform 0s;
+}
+
+.cyber-btn:active .btn-glitch {
+    transform: translateX(0);
+    transition: transform 0.1s;
+}
+
+/* Status Overlay for Sync Animation */
+.status-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 11, 20, 0.95);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.status-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.loader {
+    width: 60px;
+    height: 60px;
+    border: 3px solid transparent;
+    border-top-color: var(--core-cyan);
+    border-bottom-color: var(--core-magenta);
+    border-radius: 50%;
+    animation: loaderSpin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes loaderSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.status-overlay p {
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--core-cyan);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
